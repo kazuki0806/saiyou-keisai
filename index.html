@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>採用掲載</title>
+<style>
+  :root { --bg:#E9EDF3; --card:#FFFFFF; --line:#E3E6EA; --text:#16191D; --muted:#56606C; --accent:#1A55C0;
+    --ok-bg:#DDF3E7; --ok:#0A5C3A; --wait-bg:#FFE9D1; --wait:#8A3F00; --grey-bg:#E9ECF0; --grey:#3D4651; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.6;
+    font-family:"Hiragino Sans","Noto Sans JP",-apple-system,BlinkMacSystemFont,sans-serif; }
+  button { font-family:inherit; }
+  button:focus-visible, a:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .shell { min-height:100vh; display:flex; flex-wrap:wrap; align-items:stretch; }
+  nav { flex:1 1 210px; max-width:100%; background:#fff; padding:28px 18px; display:flex; flex-direction:column; gap:22px; }
+  .brand { display:flex; align-items:center; gap:10px; padding:0 8px; font-size:17px; font-weight:700; }
+  .brand span { width:28px; height:28px; border-radius:9px; background:var(--accent); display:flex; align-items:center; justify-content:center; }
+  .side { display:flex; flex-wrap:wrap; gap:8px; }
+  .side p { flex:1 1 100%; margin:0; padding:0 8px; font-size:12px; color:var(--muted); }
+  .side button { flex:1 1 170px; min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 14px;
+    font-size:14px; font-weight:500; text-align:left; border:none; border-radius:12px; cursor:pointer; background:#fff; color:var(--text); }
+  .side button b { font-size:13px; }
+  .side button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+  main { flex:999 1 560px; min-width:0; padding:32px 32px 64px; display:flex; flex-direction:column; gap:24px; }
+  header { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 24px; }
+  h1 { margin:0; font-size:22px; }
+  .lead { margin:6px 0 0; font-size:20px; font-weight:700; line-height:1.5; }
+  .lead b { font-size:32px; color:var(--accent); margin:0 3px; }
+  .stamp { margin:0; font-size:13px; color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; align-items:center; gap:8px; border-top:1px solid #D5DAE2; padding-top:18px; }
+  .chips > span { font-size:13px; color:var(--muted); margin-right:4px; }
+  .chips button { min-height:44px; display:inline-flex; align-items:center; gap:8px; padding:0 8px 0 14px; font-size:14px; font-weight:500;
+    border-radius:12px; cursor:pointer; border:1px solid #C9CED6; background:#fff; color:var(--text); }
+  .chips button b { min-width:26px; padding:2px 6px; border-radius:8px; font-size:12px; text-align:center; background:#EEF1F5; color:var(--grey); }
+  .chips button[aria-pressed="true"] { border-color:var(--accent); background:#EAF0FC; color:#123C8A; }
+  .chips button[aria-pressed="true"] b { background:var(--accent); color:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(236px,1fr)); gap:46px 24px; padding-top:26px; }
+  .c { position:relative; background:var(--card); border-radius:22px; box-shadow:0 10px 30px rgba(22,25,29,.07); padding:44px 22px 20px;
+    display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .c .ico { position:absolute; top:-26px; left:22px; width:54px; height:54px; border-radius:50%; border:4px solid #fff;
+    display:flex; align-items:center; justify-content:center; }
+  .c h2 { margin:0; font-size:17px; line-height:1.45; }
+  .c .desc { margin:2px 0 0; font-size:13px; color:var(--muted); }
+  .chip { align-self:flex-start; font-size:13px; font-weight:700; padding:3px 12px; border-radius:999px; }
+  .chip.ok { background:var(--ok-bg); color:var(--ok); } .chip.wait { background:var(--wait-bg); color:var(--wait); } .chip.grey { background:var(--grey-bg); color:var(--grey); }
+  .c ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; font-size:13px; }
+  .c li { display:flex; gap:8px; } .c li span:first-child { flex:none; width:52px; color:var(--muted); } .c li span:last-child { min-width:0; overflow-wrap:anywhere; }
+  .nums { margin-top:auto; border-top:1px solid var(--line); padding-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .nums .l { font-size:12px; font-weight:700; } .nums .v { font-size:38px; font-weight:700; line-height:1.2; } .nums .v span { font-size:14px; font-weight:500; margin-left:3px; }
+  .nums.q .v { color:#6B7480; }
+  .c .memo { margin:0; font-size:12px; color:var(--muted); min-height:19px; }
+  .c a, .job a { color:var(--accent); font-size:13px; font-weight:500; }
+  .hint, .empty { margin:0; font-size:13px; color:var(--muted); } .empty { padding:40px 0; font-size:15px; text-align:center; }
+  .note { margin:0; background:var(--wait-bg); color:var(--wait); border-radius:8px; padding:10px 14px; font-size:14px; }
+  details { background:#fff; border-radius:16px; padding:6px 22px; }
+  summary { cursor:pointer; min-height:44px; display:flex; align-items:center; font-size:14px; font-weight:700; }
+  .job { border-top:1px solid var(--line); padding:10px 0; font-size:14px; } .job .sub { font-size:12px; color:var(--muted); }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:4px; margin-right:8px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav aria-label="媒体でしぼる">
+    <div class="brand"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>採用掲載</div>
+    <div class="side" id="side"></div>
+  </nav>
+  <main>
+    <header>
+      <div><h1>いま、どこで何を募集している？</h1><p class="lead" id="lead">読み込み中…</p></div>
+      <p class="stamp" id="stamp"></p>
+    </header>
+    <div id="notes"></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <p class="hint" id="hint"></p>
+    <details id="all"></details>
+  </main>
+</div>
+<script>
+const ICONS = {
+  chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/>',
+  mail: '<path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/>',
+  case: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+};
+const COLORS = { chat: '#7A5AE0', people: '#1F8F66', mail: '#D6407A', case: '#D9622B' };
+const state = { media: 'all', role: 'all' };
+let D = null; let CARDS = [];
+
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function ymd(v) {
+  const m = String(v || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  return m ? `${m[1]}/${m[2].padStart(2, '0')}/${m[3].padStart(2, '0')}` : '';
+}
+function jst(iso) {
+  const d = new Date(iso);
+  if (!iso || Number.isNaN(d.getTime())) return '不明';
+  return new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(d);
+}
+
+function build(d) {
+  const cell = (m, r) => d.cells[`${m}|${r}`] || { open: 0, openApplicants: 0, applicants: 0, jobs: [] };
+  const postings = d.media.filter((m) => m.type !== 'interviews');
+  // 手入力の媒体は、1件も入っていないうちは 0 ではなく「まだ数を入れていない」
+  const known = (m) => m.auto || d.roles.some((r) => cell(m.id, r.id).jobs.length);
+  const cards = [];
+  for (const m of postings) {
+    for (const r of d.roles) {
+      const c = cell(m.id, r.id);
+      const plan = (m.plan || {})[r.id] || 0;
+      const talk = d.media.find((x) => x.type === 'interviews' && x.attach && x.attach.media === m.id && x.attach.role === r.id);
+      const iv = talk ? (d.interviews || {})[talk.id] : null;
+      if (!plan && !c.jobs.length && !iv) continue;
+      const latest = c.jobs[0];
+      const lines = [];
+      let chip; let kind; let q = false;
+      if (!known(m)) { chip = 'まだ数を入れていない'; kind = 'grey'; q = true; }
+      else if (c.open > 0) { chip = '出している'; kind = 'ok'; }
+      else if (c.jobs.length) { chip = '募集は終わりました'; kind = 'grey'; }
+      else if (plan) { chip = 'まだ出していない'; kind = 'wait'; }
+      else { chip = '募集が見つかっていない'; kind = 'grey'; }
+      if (latest && known(m)) {
+        lines.push(['題名', latest.title]);
+        if (latest.reward) lines.push(['報酬', latest.reward]);
+        const dl = ymd(latest.applyDeadline);
+        if (dl) lines.push(['しめきり', latest.recruiting === false ? `${dl} に終了` : dl]);
+      }
+      if (plan) lines.push(['予定', `${plan}件`]);
+      if (iv) {
+        lines.push(['面談', `${iv.total}人が予約、採用は${iv.byStatus['採用'] || 0}人`]);
+        if (iv.lastTaken) lines.push(['最後', `${iv.lastTaken} の予約`]);
+      }
+      cards.push({
+        media: m.id, role: r.id, title: `${m.name}の${r.name}`, desc: r.desc || '', icon: ICONS[r.icon] ? r.icon : 'case',
+        chip, kind, q, lines, open: c.open, apps: c.openApplicants,
+        memo: known(m) && c.applicants > c.openApplicants ? `今までの応募の合計は${c.applicants}人` : '',
+        url: latest && known(m) ? latest.url : '', known: known(m), jobs: c.jobs.map((j) => ({ ...j, mediaName: m.name, roleName: r.name })),
+      });
+    }
+  }
+  // 出している募集を先頭に、次にまだ出していないもの（元の並びは保つ）
+  const rank = { ok: 0, wait: 1, grey: 2 };
+  cards.sort((x, y) => rank[x.kind] - rank[y.kind]);
+  return { cards, postings, known };
+}
+
+function draw() {
+  const { cards, postings, known } = CARDS;
+  const hit = (c, m, r) => (m === 'all' || c.media === m) && (r === 'all' || c.role === r);
+  const tot = cards.filter((c) => c.known).reduce((a, c) => ({ open: a.open + c.open, apps: a.apps + c.apps }), { open: 0, apps: 0 });
+  document.getElementById('lead').innerHTML = `出している募集は<b>${tot.open}</b>件、応募は<b>${tot.apps}</b>人です。`;
+  document.getElementById('stamp').textContent = `最終更新 ${jst(D.generatedAt)}`;
+  // 26時間たっても新しくなっていなければ、毎朝9時の更新が止まっている
+  const hours = (Date.now() - new Date(D.generatedAt).getTime()) / 3600000;
+  const stale = hours > 26 ? [`数字が${Math.floor(hours / 24)}日以上あたらしくなっていません。毎朝9時の更新が止まっています。`] : [];
+  document.getElementById('notes').innerHTML = [...stale, ...(D.notes || [])].map((n) => `<p class="note">${esc(n)}</p>`).join('');
+
+  const medias = [{ id: 'all', name: 'すべて' }, ...postings];
+  document.getElementById('side').innerHTML = '<p>出している場所</p>' + medias.map((m) =>
+    `<button type="button" data-media="${esc(m.id)}" aria-pressed="${state.media === m.id}"><span>${esc(m.name)}</span><b>${cards.filter((c) => hit(c, m.id, 'all')).length}</b></button>`).join('');
+  const roles = [{ id: 'all', name: 'すべて' }, ...D.roles];
+  document.getElementById('chips').innerHTML = '<span>仕事の種類</span>' + roles.map((r) =>
+    `<button type="button" data-role="${esc(r.id)}" aria-pressed="${state.role === r.id}"><span>${esc(r.name)}</span><b>${cards.filter((c) => hit(c, state.media, r.id)).length}</b></button>`).join('');
+
+  const shown = cards.filter((c) => hit(c, state.media, state.role));
+  document.getElementById('grid').innerHTML = shown.map((c) => `<article class="c">
+    <span class="ico" style="background:${COLORS[c.icon]}" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[c.icon]}</svg></span>
+    <div><h2>${esc(c.title)}</h2><p class="desc">${esc(c.desc)}</p></div>
+    <span class="chip ${c.kind}">${esc(c.chip)}</span>
+    <ul>${c.lines.map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join('')}</ul>
+    <div class="nums${c.q ? ' q' : ''}">
+      <div><div class="l">出している数</div><div class="v">${c.q ? '？' : c.open}<span>件</span></div></div>
+      <div><div class="l">応募してきた人</div><div class="v">${c.q ? '？' : c.apps}<span>人</span></div></div>
+    </div>
+    <p class="memo">${esc(c.memo)}</p>
+    ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">募集のページを開く</a>` : ''}
+  </article>`).join('') || '';
+  if (!shown.length) document.getElementById('grid').innerHTML = '<p class="empty" style="grid-column:1/-1">この組み合わせの募集は、予定にもありません。</p>';
+
+  const unknown = postings.filter((m) => !known(m)).map((m) => m.name);
+  document.getElementById('hint').textContent = unknown.length
+    ? `${unknown.join('・')}は、まだ数を入れていないので「？」と出しています。上の合計にも入っていません。` : '';
+
+  const jobs = shown.flatMap((c) => c.jobs).sort((a, b) => String(b.postedAt || '').localeCompare(String(a.postedAt || '')));
+  document.getElementById('all').innerHTML = `<summary>今までの募集をすべて見る（${jobs.length}件）</summary>` + jobs.map((j) => {
+    const open = j.recruiting !== false;
+    return `<div class="job"><span class="tag chip ${open ? 'ok' : 'grey'}">${open ? '募集中' : '終了'}</span>${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener" style="font-size:14px">${esc(j.title)}</a>` : esc(j.title)}
+      <div class="sub">${[`${j.mediaName}の${j.roleName}`, j.account, `${ymd(j.postedAt)} に出した`, `応募 ${j.applicantCount == null ? '不明' : j.applicantCount}人`].filter(Boolean).map(esc).join('・')}</div></div>`;
+  }).join('');
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-media],button[data-role]');
+  if (!b || !D) return;
+  if (b.dataset.media) state.media = b.dataset.media;
+  if (b.dataset.role) state.role = b.dataset.role;
+  const key = b.dataset.media ? `[data-media="${b.dataset.media}"]` : `[data-role="${b.dataset.role}"]`;
+  draw();
+  const again = document.querySelector(`button${key}`);
+  if (again) again.focus();
+});
+
+fetch(`data/recruit.json?t=${Date.now()}`)
+  .then((r) => { if (!r.ok) throw new Error(`${r.status}`); return r.json(); })
+  .then((d) => { D = d; CARDS = build(d); draw(); })
+  .catch((e) => {
+    document.getElementById('lead').textContent = 'データを読めませんでした';
+    document.getElementById('notes').innerHTML = `<p class="note">data/recruit.json を読めません（${esc(e.message)}）。collect.mjs を1回走らせてください。</p>`;
+  });
+</script>
+</body>
+</html>

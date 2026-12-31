@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-31T09:33:10.926Z",
+  "timezone": "Asia/Tokyo",
+  "media": [
+    {
+      "id": "crowdworks",
+      "name": "クラウドワークス",
+      "auto": true,
+      "type": "postings",
+      "plan": {
+        "threads": 1,
+        "jinzai": 1
+      }
+    },
+    {
+      "id": "engage",
+      "name": "エンゲージ",
+      "auto": false,
+      "type": "postings",
+      "plan": {
+        "eigyo": 1,
+        "jinzai": 1
+      }
+    },
+    {
+      "id": "infra",
+      "name": "インフラ",
+      "auto": false,
+      "type": "postings",
+      "plan": {
+        "eigyo": 6
+      }
+    },
+    {
+      "id": "influencer_dm",
+      "name": "クラウドワークスのインフルエンサーDM（面談）",
+      "auto": true,
+      "type": "interviews",
+      "plan": {},
+      "attach": {
+        "media": "crowdworks",
+        "role": "dm"
+      }
+    }
+  ],
+  "roles": [
+    {
+      "id": "threads",
+      "name": "Threads運用",
+      "desc": "Threads（SNS）の投稿をつくって育てる仕事",
+      "icon": "chat"
+    },
+    {
+      "id": "jinzai",
+      "name": "人材",
+      "desc": "仕事をさがしている人の転職を手伝う仕事",
+      "icon": "people"
+    },
+    {
+      "id": "dm",
+      "name": "インフルエンサーDM",
+      "desc": "インスタグラムでDMを送って案内する仕事",
+      "icon": "mail"
+    },
+    {
+      "id": "eigyo",
+      "name": "営業",
+      "desc": "スクールを案内して、入会をすすめる仕事",
+      "icon": "case"
+    }
+  ],
+  "cells": {
+    "crowdworks|threads": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    },
+    "crowdworks|jinzai": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 2,
+      "jobs": [
+        {
+          "jobId": 13652474,
+          "url": "https://crowdworks.jp/public/jobs/13652474",
+          "title": "【フルリモート／経験不問】求職者のキャリア支援・転職サポート業務",
+          "postedAt": "2026-12-10",
+          "applicantCount": 2,
+          "recruiting": false,
+          "applyDeadline": "2026-12-23",
+          "contractCount": 0,
+          "reward": "時給 1,000円〜1,500円",
+          "wanted": 6
+        }
+      ]
+    },
+    "crowdworks|dm": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    },
+    "crowdworks|eigyo": {
+      "open": 1,
+      "openApplicants": 7,
+      "applicants": 62,
+      "jobs": [
+        {
+          "jobId": 13679821,
+          "url": "https://crowdworks.jp/public/jobs/13679821",
+          "title": "インストラクターのセールマン募集",
+          "postedAt": "2026-12-24T07:06:58+09:00",
+          "applicantCount": 7,
+          "recruiting": true,
+          "applyDeadline": "2027-01-01",
+          "contractCount": 0,
+          "reward": "固定 10,000円〜30,000円",
+          "wanted": 5
+        },
+        {
+          "jobId": 13667345,
+          "url": "https://crowdworks.jp/public/jobs/13667345",
+          "title": "【完全オンライン】SNS 運用事業の営業をしてくれる方を募集します。",
+          "postedAt": "2026-12-17",
+          "applicantCount": 5,
+          "recruiting": false,
+          "applyDeadline": "2026-12-31",
+          "contractCount": 0
+        },
+        {
+          "jobId": 13630958,
+          "url": "https://crowdworks.jp/public/jobs/13630958",
+          "title": "【在宅OK】SNS運用事業の営業・採用面談担当者募集",
+          "postedAt": "2026-11-30",
+          "applicantCount": 8,
+          "recruiting": false,
+          "applyDeadline": "2026-12-06",
+          "contractCount": 0
+        },
+        {
+          "jobId": 13332800,
+          "url": "https://crowdworks.jp/public/jobs/13332800",
+          "title": "【営業担当】オンライン教育サービスの面談スタッフ募集｜完全在宅",
+          "postedAt": "2026-07-27",
+          "applicantCount": 4,
+          "recruiting": false,
+          "applyDeadline": "2026-07-31",
+          "contractCount": 0
+        },
+        {
+          "jobId": 13310857,
+          "url": "https://crowdworks.jp/public/jobs/13310857",
+          "title": "【営業担当】オンライン教育サービスの面談スタッフ募集",
+          "postedAt": "2026-07-16",
+          "applicantCount": 8,
+          "recruiting": false,
+          "applyDeadline": "2026-07-21",
+          "contractCount": 0
+        },
+        {
+          "jobId": 13281117,
+          "url": "https://crowdworks.jp/public/jobs/13281117",
+          "title": "【完全反響営業】オンライン教育サービスの面談スタッフ募集",
+          "postedAt": "2026-07-06",
+          "applicantCount": 7,
+          "recruiting": false,
+          "applyDeadline": "2026-07-10",
+          "contractCount": 0
+        },
+        {
+          "jobId": 13242119,
+          "url": "https://crowdworks.jp/public/jobs/13242119",
+          "title": "【完全反響営業】オンライン教育サービスの面談スタッフ募集",
+          "postedAt": "2026-06-16",
+          "applicantCount": 16,
+          "recruiting": false,
+          "applyDeadline": "2026-06-30",
+          "contractCount": 0
+        },
+        {
+          "jobId": 13205141,
+          "url": "https://crowdworks.jp/public/jobs/13205141",
+          "title": "【完全反響営業】オンライン教育サービスの面談スタッフ募集（報酬保証あり）",
+          "postedAt": "2026-06-01",
+          "applicantCount": 7,
+          "recruiting": false,
+          "applyDeadline": "2026-06-06",
+          "contractCount": 0
+        }
+      ]
+    },
+    "engage|threads": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    },
+    "engage|jinzai": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    },
+    "engage|dm": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    },
+    "engage|eigyo": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    },
+    "infra|threads": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    },
+    "infra|jinzai": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    },
+    "infra|dm": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    },
+    "infra|eigyo": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    }
+  },
+  "interviews": {
+    "influencer_dm": {
+      "total": 17,
+      "byStatus": {
+        "採用": 5,
+        "飛び": 7,
+        "不採用": 5
+      },
+      "lastTaken": "12/1"
+    }
+  },
+  "notes": []
+}
