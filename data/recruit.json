@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T09:33:10.926Z",
+  "generatedAt": "2026-12-31T09:41:19.641Z",
   "timezone": "Asia/Tokyo",
   "media": [
     {
@@ -31,17 +31,6 @@
       "plan": {
         "eigyo": 6
       }
-    },
-    {
-      "id": "influencer_dm",
-      "name": "クラウドワークスのインフルエンサーDM（面談）",
-      "auto": true,
-      "type": "interviews",
-      "plan": {},
-      "attach": {
-        "media": "crowdworks",
-        "role": "dm"
-      }
     }
   ],
   "roles": [
@@ -68,6 +57,12 @@
       "name": "営業",
       "desc": "スクールを案内して、入会をすすめる仕事",
       "icon": "case"
+    },
+    {
+      "id": "cs",
+      "name": "CS",
+      "desc": "受講している人をサポートする仕事",
+      "icon": "people"
     }
   ],
   "cells": {
@@ -191,6 +186,12 @@
         }
       ]
     },
+    "crowdworks|cs": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    },
     "engage|threads": {
       "open": 0,
       "openApplicants": 0,
@@ -210,6 +211,12 @@
       "jobs": []
     },
     "engage|eigyo": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
+    },
+    "engage|cs": {
       "open": 0,
       "openApplicants": 0,
       "applicants": 0,
@@ -238,18 +245,48 @@
       "openApplicants": 0,
       "applicants": 0,
       "jobs": []
+    },
+    "infra|cs": {
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 0,
+      "jobs": []
     }
   },
-  "interviews": {
-    "influencer_dm": {
-      "total": 17,
-      "byStatus": {
-        "採用": 5,
-        "飛び": 7,
-        "不採用": 5
+  "sheet": {
+    "media": "crowdworks",
+    "byRole": {
+      "cs": {
+        "applied": 50,
+        "byStatus": {},
+        "lastTaken": null
       },
-      "lastTaken": "12/1"
-    }
+      "eigyo": {
+        "applied": 59,
+        "byStatus": {
+          "面談予定": 7
+        },
+        "lastTaken": "12/20"
+      },
+      "threads": {
+        "applied": 1,
+        "byStatus": {
+          "飛び": 1
+        },
+        "lastTaken": "12/23"
+      },
+      "dm": {
+        "applied": 17,
+        "byStatus": {
+          "採用": 5,
+          "飛び": 7,
+          "不採用": 5
+        },
+        "lastTaken": "12/1"
+      }
+    },
+    "unassigned": 16,
+    "readOk": true
   },
   "notes": []
 }

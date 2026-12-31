@@ -46,7 +46,7 @@
   .chip { align-self:flex-start; font-size:13px; font-weight:700; padding:3px 12px; border-radius:999px; }
   .chip.ok { background:var(--ok-bg); color:var(--ok); } .chip.wait { background:var(--wait-bg); color:var(--wait); } .chip.grey { background:var(--grey-bg); color:var(--grey); }
   .c ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; font-size:13px; }
-  .c li { display:flex; gap:8px; } .c li span:first-child { flex:none; width:52px; color:var(--muted); } .c li span:last-child { min-width:0; overflow-wrap:anywhere; }
+  .c li { display:flex; gap:8px; } .c li span:first-child { flex:none; width:64px; color:var(--muted); } .c li span:last-child { min-width:0; overflow-wrap:anywhere; }
   .nums { margin-top:auto; border-top:1px solid var(--line); padding-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .nums .l { font-size:12px; font-weight:700; } .nums .v { font-size:38px; font-weight:700; line-height:1.2; } .nums .v span { font-size:14px; font-weight:500; margin-left:3px; }
   .nums.q .v { color:#6B7480; }
@@ -102,7 +102,8 @@ function jst(iso) {
 
 function build(d) {
   const cell = (m, r) => d.cells[`${m}|${r}`] || { open: 0, openApplicants: 0, applicants: 0, jobs: [] };
-  const postings = d.media.filter((m) => m.type !== 'interviews');
+  const postings = d.media;
+  const sheet = d.sheet || { byRole: {} };
   // 手入力の媒体は、1件も入っていないうちは 0 ではなく「まだ数を入れていない」
   const known = (m) => m.auto || d.roles.some((r) => cell(m.id, r.id).jobs.length);
   const cards = [];
@@ -110,9 +111,9 @@ function build(d) {
     for (const r of d.roles) {
       const c = cell(m.id, r.id);
       const plan = (m.plan || {})[r.id] || 0;
-      const talk = d.media.find((x) => x.type === 'interviews' && x.attach && x.attach.media === m.id && x.attach.role === r.id);
-      const iv = talk ? (d.interviews || {})[talk.id] : null;
-      if (!plan && !c.jobs.length && !iv) continue;
+      // 応募と面談は採用情報シートの数字（シートの応募はすべてクラウドワークスから）
+      const sh = sheet.media === m.id ? sheet.byRole[r.id] : null;
+      if (!plan && !c.jobs.length && !sh) continue;
       const latest = c.jobs[0];
       const lines = [];
       let chip; let kind; let q = false;
@@ -121,21 +122,18 @@ function build(d) {
       else if (c.jobs.length) { chip = '募集は終わりました'; kind = 'grey'; }
       else if (plan) { chip = 'まだ出していない'; kind = 'wait'; }
       else { chip = '募集が見つかっていない'; kind = 'grey'; }
-      if (latest && known(m)) {
-        lines.push(['題名', latest.title]);
-        if (latest.reward) lines.push(['報酬', latest.reward]);
-        const dl = ymd(latest.applyDeadline);
-        if (dl) lines.push(['しめきり', latest.recruiting === false ? `${dl} に終了` : dl]);
+      if (sh) {
+        const n = (k) => sh.byStatus[k] || 0;
+        lines.push(['面談予定', `${n('面談予定')}人`]);
+        lines.push(['採用', `${n('採用')}人`]);
+        const rest = [['不採用', '不採用'], ['飛び', '来なかった'], ['キャンセル', 'キャンセル']].filter(([k]) => n(k)).map(([k, label]) => `${label}${n(k)}人`);
+        if (rest.length) lines.push(['ほか', rest.join('・')]);
       }
       if (plan) lines.push(['予定', `${plan}件`]);
-      if (iv) {
-        lines.push(['面談', `${iv.total}人が予約、採用は${iv.byStatus['採用'] || 0}人`]);
-        if (iv.lastTaken) lines.push(['最後', `${iv.lastTaken} の予約`]);
-      }
       cards.push({
         media: m.id, role: r.id, title: `${m.name}の${r.name}`, desc: r.desc || '', icon: ICONS[r.icon] ? r.icon : 'case',
         chip, kind, q, lines, open: c.open, apps: c.openApplicants,
-        memo: known(m) && c.applicants > c.openApplicants ? `今までの応募の合計は${c.applicants}人` : '',
+        memo: sh ? `今までの応募の合計は${sh.applied}人` : (known(m) && c.applicants > c.openApplicants ? `今までの応募の合計は${c.applicants}人` : ''),
         url: latest && known(m) ? latest.url : '', known: known(m), jobs: c.jobs.map((j) => ({ ...j, mediaName: m.name, roleName: r.name })),
       });
     }
@@ -180,8 +178,11 @@ function draw() {
   if (!shown.length) document.getElementById('grid').innerHTML = '<p class="empty" style="grid-column:1/-1">この組み合わせの募集は、予定にもありません。</p>';
 
   const unknown = postings.filter((m) => !known(m)).map((m) => m.name);
-  document.getElementById('hint').textContent = unknown.length
-    ? `${unknown.join('・')}は、まだ数を入れていないので「？」と出しています。上の合計にも入っていません。` : '';
+  const hints = [];
+  if (unknown.length) hints.push(`${unknown.join('・')}は、まだ数を入れていないので「？」と出しています。上の合計にも入っていません。`);
+  hints.push('面談予定・採用と「今までの応募の合計」は、採用情報シートの人数です。');
+  if (D.sheet && D.sheet.unassigned) hints.push(`シートで採用区分が空の${D.sheet.unassigned}人は、どのカードにも入っていません。`);
+  document.getElementById('hint').textContent = hints.join(' ');
 
   const jobs = shown.flatMap((c) => c.jobs).sort((a, b) => String(b.postedAt || '').localeCompare(String(a.postedAt || '')));
   document.getElementById('all').innerHTML = `<summary>今までの募集をすべて見る（${jobs.length}件）</summary>` + jobs.map((j) => {
