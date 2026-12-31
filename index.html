@@ -55,6 +55,13 @@
   .hint, .empty { margin:0; font-size:13px; color:var(--muted); } .empty { padding:40px 0; font-size:15px; text-align:center; }
   .note { margin:0; background:var(--wait-bg); color:var(--wait); border-radius:8px; padding:10px 14px; font-size:14px; }
   details { background:#fff; border-radius:16px; padding:6px 22px; }
+  .c details { padding:0; border-radius:0; border-top:1px solid var(--line); }
+  .c summary { color:var(--accent); }
+  .c .body { max-height:300px; overflow-y:auto; padding-right:4px; }
+  .c .who { margin:0 0 8px; font-size:13px; }
+  .c .who b { font-weight:700; }
+  .c .job { padding:8px 0; font-size:13px; }
+  .c .job a { overflow-wrap:anywhere; }
   summary { cursor:pointer; min-height:44px; display:flex; align-items:center; font-size:14px; font-weight:700; }
   .job { border-top:1px solid var(--line); padding:10px 0; font-size:14px; } .job .sub { font-size:12px; color:var(--muted); }
   .tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:4px; margin-right:8px; }
@@ -98,6 +105,23 @@ function jst(iso) {
   const d = new Date(iso);
   if (!iso || Number.isNaN(d.getTime())) return '不明';
   return new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(d);
+}
+
+// 募集を出した人の呼び方。人の名前には「さん」を付ける（英数字だけのアカウント名には付けない）
+const san = (name) => (/[\u3040-\u30ff\u4e00-\u9fff]/.test(name) ? `${name}さん` : name);
+
+// カードの「詳細を見る」の中身。だれが出したか（名前がある画面だけ）と、募集の一覧
+function detail(c) {
+  if (!c.known) return '<p class="who">まだ数を入れていません。</p>';
+  if (!c.jobs.length) return '<p class="who">まだ募集がありません。</p>';
+  const by = new Map();
+  for (const j of c.jobs) if (j.account) by.set(j.account, (by.get(j.account) || 0) + 1);
+  const who = by.size ? `<p class="who">出している人：${[...by].map(([n, k]) => `<b>${esc(san(n))}</b>（${k}件）`).join('、')}</p>` : '';
+  return who + c.jobs.map((j) => {
+    const open = j.recruiting !== false;
+    const sub = [j.account ? `出した人 ${san(j.account)}` : '', `${ymd(j.postedAt)} に出した`, `応募 ${j.applicantCount == null ? '不明' : j.applicantCount}人`].filter(Boolean).map(esc).join('・');
+    return `<div class="job"><span class="tag chip ${open ? 'ok' : 'grey'}">${open ? '募集中' : '終了'}</span>${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>` : esc(j.title)}<div class="sub">${sub}</div></div>`;
+  }).join('');
 }
 
 function build(d) {
@@ -174,6 +198,7 @@ function draw() {
     </div>
     <p class="memo">${esc(c.memo)}</p>
     ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">募集のページを開く</a>` : ''}
+    <details><summary>詳細を見る${c.jobs.length ? `（募集 ${c.jobs.length}件）` : ''}</summary><div class="body" tabindex="0">${detail(c)}</div></details>
   </article>`).join('') || '';
   if (!shown.length) document.getElementById('grid').innerHTML = '<p class="empty" style="grid-column:1/-1">この組み合わせの募集は、予定にもありません。</p>';
 
@@ -188,7 +213,7 @@ function draw() {
   document.getElementById('all').innerHTML = `<summary>今までの募集をすべて見る（${jobs.length}件）</summary>` + jobs.map((j) => {
     const open = j.recruiting !== false;
     return `<div class="job"><span class="tag chip ${open ? 'ok' : 'grey'}">${open ? '募集中' : '終了'}</span>${j.url ? `<a href="${esc(j.url)}" target="_blank" rel="noopener" style="font-size:14px">${esc(j.title)}</a>` : esc(j.title)}
-      <div class="sub">${[`${j.mediaName}の${j.roleName}`, j.account, `${ymd(j.postedAt)} に出した`, `応募 ${j.applicantCount == null ? '不明' : j.applicantCount}人`].filter(Boolean).map(esc).join('・')}</div></div>`;
+      <div class="sub">${[`${j.mediaName}の${j.roleName}`, j.account ? `出した人 ${san(j.account)}` : '', `${ymd(j.postedAt)} に出した`, `応募 ${j.applicantCount == null ? '不明' : j.applicantCount}人`].filter(Boolean).map(esc).join('・')}</div></div>`;
   }).join('');
 }
 
