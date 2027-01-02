@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T00:01:19.388Z",
+  "generatedAt": "2027-01-02T00:01:13.819Z",
   "timezone": "Asia/Tokyo",
   "media": [
     {
@@ -98,17 +98,17 @@
       "jobs": []
     },
     "crowdworks|eigyo": {
-      "open": 1,
-      "openApplicants": 7,
-      "applicants": 62,
+      "open": 0,
+      "openApplicants": 0,
+      "applicants": 63,
       "jobs": [
         {
           "jobId": 13679821,
           "url": "https://crowdworks.jp/public/jobs/13679821",
           "title": "インストラクターのセールマン募集",
-          "postedAt": "2026-12-24T07:06:58+09:00",
-          "applicantCount": 7,
-          "recruiting": true,
+          "postedAt": "2026-12-24",
+          "applicantCount": 8,
+          "recruiting": false,
           "applyDeadline": "2027-01-01",
           "contractCount": 0,
           "reward": "固定 10,000円〜30,000円",
